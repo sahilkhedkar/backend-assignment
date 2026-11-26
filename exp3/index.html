@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Nook Atelier</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <div class="app" id="app">
+
+            <!-- ============================= LOGIN ============================= -->
+            <section id="screen-login" class="screen screen-auth">
+                <div class="auth-split">
+                    <div class="auth-brand">
+                        <div class="auth-art" aria-hidden="true">
+                            <span class="art-label">NOOK / 01</span>
+                            <div class="art-window"><span></span><span></span><span></span></div>
+                            <div class="art-shelf art-shelf-top"><i></i><i></i><i></i><i></i></div>
+                            <div class="art-shelf art-shelf-bottom"><i></i><i></i><i></i><i></i><i></i></div>
+                        </div>
+                        <h1>Nook Atelier<br /><em>for your library.</em></h1>
+                        <p>Your cupboard design is saved under your name, so it's exactly as you left it every time you return.</p>
+                    </div>
+                    <div class="auth-panel">
+                        <div class="auth-panel-inner">
+                            <p class="eyebrow">Welcome back</p>
+                            <h2>Log in to your account</h2>
+                            <form id="login-form" class="auth-form" novalidate>
+                                <label>
+                                    <span>Name</span>
+                                    <input type="text" id="login-name" name="userName" placeholder="Your name" autocomplete="name" required />
+                                </label>
+                                <label>
+                                    <span>Phone number</span>
+                                    <input type="tel" id="login-phone" name="phoneNumber" placeholder="Your phone number" autocomplete="tel" required />
+                                </label>
+                                <button type="submit" class="btn btn-primary">Log in</button>
+                            </form>
+                            <p id="login-message" class="form-message" role="status" aria-live="polite"></p>
+                            <div class="auth-switch">
+                                <span>New here?</span>
+                                <button type="button" id="go-to-register" class="btn btn-ghost">Create account</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================ REGISTER ============================ -->
+            <section id="screen-register" class="screen screen-auth" hidden>
+                <div class="auth-split">
+                    <div class="auth-brand">
+                        <div class="auth-art auth-art-register" aria-hidden="true">
+                            <span class="art-label">YOUR / EDITION</span>
+                            <div class="art-window"><span></span><span></span><span></span></div>
+                            <div class="art-shelf art-shelf-top"><i></i><i></i><i></i><i></i></div>
+                            <div class="art-shelf art-shelf-bottom"><i></i><i></i><i></i><i></i><i></i></div>
+                        </div>
+                        <h1>Shape your<br /><em>quiet corner.</em></h1>
+                        <p>Pick your racks, shelves and door style now — we'll remember this exact configuration for next time.</p>
+                    </div>
+                    <div class="auth-panel auth-panel--wide">
+                        <div class="auth-panel-inner">
+                            <p class="eyebrow">New account</p>
+                            <h2>Make it yours</h2>
+                            <form id="register-form" class="auth-form" novalidate>
+                                <div class="form-row">
+                                    <label>
+                                        <span>Name</span>
+                                        <input type="text" id="register-name" name="userName" placeholder="Your name" autocomplete="name" required />
+                                    </label>
+                                    <label>
+                                        <span>Phone number</span>
+                                        <input type="tel" id="register-phone" name="phoneNumber" placeholder="Your phone number" autocomplete="tel" required />
+                                    </label>
+                                </div>
+
+                                <div class="configurator" data-configurator="register">
+                                    <div class="option-group">
+                                        <div class="option-label"><span>Racks</span></div>
+                                        <div class="pill-row">
+                                            <button class="choice active" type="button" data-group="racks" data-value="1">01</button>
+                                            <button class="choice" type="button" data-group="racks" data-value="2">02</button>
+                                            <button class="choice" type="button" data-group="racks" data-value="3">03</button>
+                                            <button class="choice" type="button" data-group="racks" data-value="4">04</button>
+                                        </div>
+                                    </div>
+                                    <div class="option-group">
+                                        <div class="option-label"><span>Shelves</span></div>
+                                        <div class="pill-row">
+                                            <button class="choice" type="button" data-group="shelvesPerRack" data-value="1">01</button>
+                                            <button class="choice" type="button" data-group="shelvesPerRack" data-value="2">02</button>
+                                            <button class="choice active" type="button" data-group="shelvesPerRack" data-value="3">03</button>
+                                            <button class="choice" type="button" data-group="shelvesPerRack" data-value="4">04</button>
+                                            <button class="choice" type="button" data-group="shelvesPerRack" data-value="5">05</button>
+                                        </div>
+                                    </div>
+                                    <div class="option-group">
+                                        <div class="option-label"><span>Door</span></div>
+                                        <div class="pill-row">
+                                            <button class="choice" type="button" data-group="doorType" data-value="none">Open</button>
+                                            <button class="choice active" type="button" data-group="doorType" data-value="glass">Double Hinged</button>
+                                            <button class="choice" type="button" data-group="doorType" data-value="sliding">Sliding</button>
+                                            <button class="choice" type="button" data-group="doorType" data-value="lifting">Lifting</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="mini-preview">
+                                        <div class="preview-meta"><span data-role="size"></span></div>
+                                        <div class="cupboard-preview" role="button" tabindex="0" aria-label="Tap the cupboard doors to open or close them"></div>
+                                        <div class="preview-footer"><span data-role="door-label"></span></div>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary">Create account</button>
+                            </form>
+                            <p id="register-message" class="form-message" role="status" aria-live="polite"></p>
+                            <div class="auth-switch">
+                                <button type="button" id="go-to-login" class="btn btn-ghost">&larr; Back to login</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================== APP ============================== -->
+            <section id="screen-app" class="screen screen-app" hidden>
+                <main class="app-shell">
+                    <header class="site-header">
+                            <a class="brand" href="#top" aria-label="Nook Atelier home">
+                                <strong>Nook Atelier</strong>
+                            </a>
+                        <div class="header-right">
+                            <span id="welcome-name" class="welcome-text"></span>
+                            <button type="button" id="logout-btn" class="btn btn-ghost btn-small">Log out</button>
+                        </div>
+                    </header>
+
+                    <section class="hero" id="top">
+                        <div>
+                            <p class="eyebrow">YOUR CUPBOARD</p>
+                            <h1>Design your<br /><em>library.</em></h1>
+                        </div>
+                    </section>
+
+                    <section class="workspace-grid" data-configurator="app">
+                        <article class="card options-card">
+                            <div class="section-heading">
+                                <h2>Configuration</h2>
+                                <span id="state-badge" class="state-badge">Saved</span>
+                            </div>
+
+                            <div class="configurator">
+                                <div class="option-group">
+                                    <div class="option-label"><span>Racks</span></div>
+                                    <div class="pill-row">
+                                        <button class="choice active" type="button" data-group="racks" data-value="1">01</button>
+                                        <button class="choice" type="button" data-group="racks" data-value="2">02</button>
+                                        <button class="choice" type="button" data-group="racks" data-value="3">03</button>
+                                        <button class="choice" type="button" data-group="racks" data-value="4">04</button>
+                                    </div>
+                                </div>
+                                <div class="option-group">
+                                    <div class="option-label"><span>Shelves</span></div>
+                                    <div class="pill-row">
+                                        <button class="choice" type="button" data-group="shelvesPerRack" data-value="1">01</button>
+                                        <button class="choice" type="button" data-group="shelvesPerRack" data-value="2">02</button>
+                                        <button class="choice active" type="button" data-group="shelvesPerRack" data-value="3">03</button>
+                                        <button class="choice" type="button" data-group="shelvesPerRack" data-value="4">04</button>
+                                        <button class="choice" type="button" data-group="shelvesPerRack" data-value="5">05</button>
+                                    </div>
+                                </div>
+                                <div class="option-group">
+                                    <div class="option-label"><span>Doors</span></div>
+                                    <div class="pill-row">
+                                        <button class="choice" type="button" data-group="doorType" data-value="none">Open</button>
+                                        <button class="choice active" type="button" data-group="doorType" data-value="glass">Double Hinged</button>
+                                        <button class="choice" type="button" data-group="doorType" data-value="sliding">Sliding</button>
+                                        <button class="choice" type="button" data-group="doorType" data-value="lifting">Lifting</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <strong data-role="summary" class="design-summary"></strong>
+
+                            <div class="config-actions">
+                                <button type="button" id="edit-design-btn" class="btn btn-secondary">Edit design</button>
+                                <button type="button" id="save-design-btn" class="btn btn-primary" hidden>Save changes</button>
+                                <button type="button" id="cancel-design-btn" class="btn btn-ghost" hidden>Cancel</button>
+                            </div>
+                            <p id="save-message" class="form-message" role="status" aria-live="polite"></p>
+                        </article>
+
+                        <article class="card preview-card">
+                            <div class="preview-header">
+                                <div class="section-heading">
+                                    <h2>Preview</h2>
+                                </div>
+                            </div>
+                            <div class="preview-stage">
+                                <div class="preview-meta"><span data-role="size"></span></div>
+                                <div class="cupboard-preview" role="button" tabindex="0" aria-label="Tap the cupboard doors to open or close them"></div>
+                            </div>
+                            <div class="preview-footer"><span data-role="door-label"></span></div>
+                        </article>
+                    </section>
+
+                    <section class="card account-card">
+                        <div class="section-heading">
+                            <h2>Account</h2>
+                        </div>
+
+                        <div class="account-details" id="account-details">
+                            <div>
+                                <span class="account-label">Name</span>
+                                <strong id="account-name"></strong>
+                            </div>
+                            <div>
+                                <span class="account-label">Phone number</span>
+                                <strong id="account-phone"></strong>
+                            </div>
+                        </div>
+
+                        <form id="alter-form" class="auth-form" hidden novalidate>
+                            <div class="form-row">
+                                <label>
+                                    <span>Name</span>
+                                    <input type="text" id="alter-name" name="userName" autocomplete="name" required />
+                                </label>
+                                <label>
+                                    <span>Phone number</span>
+                                    <input type="tel" id="alter-phone" name="phoneNumber" autocomplete="tel" required />
+                                </label>
+                            </div>
+                            <div class="config-actions">
+                                <button type="submit" class="btn btn-primary">Save alteration</button>
+                                <button type="button" id="cancel-alter-btn" class="btn btn-ghost">Cancel</button>
+                            </div>
+                        </form>
+
+                        <p id="alter-message" class="form-message" role="status" aria-live="polite"></p>
+
+                        <div class="account-actions">
+                            <button type="button" id="alter-details-btn" class="btn btn-secondary">Alter details</button>
+                            <button type="button" id="delete-account-btn" class="btn btn-ghost btn-danger">Delete account</button>
+                        </div>
+                        <p id="delete-message" class="form-message" role="status" aria-live="polite"></p>
+                    </section>
+                </main>
+            </section>
+
+        </div>
+        <script src="script.js" defer></script>
+    </body>
+</html>

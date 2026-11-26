@@ -1,0 +1,99 @@
+* { box-sizing: border-box; }
+:root { --ink: #e8e1d6; --muted: #a79f94; --gold: #d2a86a; --wood: #31231d; }
+body {
+  min-height: 100vh; margin: 0; color: var(--ink); font-family: Georgia, serif;
+  background: radial-gradient(circle at 80% 5%, #323638, #151719 42%);
+}
+header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 22px 6vw; border-bottom: 1px solid #303334;
+}
+.brand span, .eyebrow, strong { color: var(--gold); }
+.tagline, .preview-heading, .eyebrow {
+  font: .72rem Arial, sans-serif; letter-spacing: .15em; text-transform: uppercase;
+}
+.tagline, .preview-heading { color: var(--muted); }
+
+main {
+  --racks: 2; --shelves: 4;
+  display: grid; grid-template-columns: minmax(270px, 370px) 1fr; gap: 7vw;
+  align-items: center; max-width: 1240px; margin: auto; padding: 55px 28px;
+}
+h1 { max-width: 10ch; margin: 0 0 18px; font: 400 clamp(2.3rem, 4vw, 4rem)/1 Georgia, serif; }
+.eyebrow { margin: 0 0 13px; }
+.intro { max-width: 33ch; margin: 0 0 32px; color: var(--muted); line-height: 1.6; }
+form { padding: 25px; border: 1px solid #363b3d; border-radius: 5px; background: #202326; }
+.field { margin-bottom: 21px; }
+label {
+  display: block; margin-bottom: 9px; color: #cfc6b9;
+  font: 700 .74rem Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase;
+}
+select {
+  width: 100%; padding: 13px 14px; color: var(--ink); font: 1rem Arial, sans-serif;
+  background: #17191b; border: 1px solid #45494b; border-radius: 3px; color-scheme: dark;
+}
+.note { margin: 0; color: #858d8e; font: .78rem/1.5 Arial, sans-serif; }
+
+main:has(#racks option:nth-child(1):checked) { --racks: 1; }
+main:has(#racks option:nth-child(3):checked) { --racks: 3; }
+main:has(#racks option:nth-child(4):checked) { --racks: 4; }
+main:has(#shelves option:nth-child(1):checked) { --shelves: 1; }
+main:has(#shelves option:nth-child(2):checked) { --shelves: 2; }
+main:has(#shelves option:nth-child(3):checked) { --shelves: 3; }
+main:has(#shelves option:nth-child(5):checked) { --shelves: 5; }
+
+.visual { display: grid; place-items: center; }
+.preview-heading { margin: 0 0 24px; text-align: center; }
+.cupboard {
+  position: relative; width: min(100%, 490px); padding: 17px 18px 25px; border-radius: 3px;
+  background: linear-gradient(90deg, #251e1b, #6e4c3c 4%, #4b332a 50%, #754f3e 96%, #251e1b);
+  box-shadow: 22px 27px 40px rgba(0, 0, 0, .42);
+}
+.cupboard::after {
+  content: ""; position: absolute; left: 38px; right: 38px; bottom: -12px; height: 13px;
+  border: solid #271c17; border-width: 0 18px;
+}
+.trim { height: 15px; border: 1px solid #1e1714; background: linear-gradient(#9b7058, #3b2922); }
+.trim.bottom { margin-top: 17px; background: linear-gradient(#3b2922, #8e634e); }
+.doors { position: relative; height: 385px; border: 3px solid #30241f; background: #2d211d; perspective: 900px; }
+.racks { display: grid; grid-auto-flow: column; grid-auto-columns: 0; height: 100%;
+  grid-template-rows: 100%; grid-template-columns: repeat(var(--racks), 1fr); }
+.rack { display: grid; grid-auto-rows: 0; min-width: 0; overflow: hidden;
+  grid-template-rows: repeat(var(--shelves), 1fr);
+  background: linear-gradient(var(--wood) 0 0) right / 5px 100% no-repeat,
+    linear-gradient(90deg, #4a3027, #795340 52%, #51372c); }
+.rack i { position: relative; overflow: hidden;
+  background: linear-gradient(var(--wood) 0 0) bottom / 100% 6px no-repeat; }
+.rack i::before {
+  content: ""; position: absolute; left: 8%; bottom: 6px; width: 75px; height: 64px;
+  background-repeat: no-repeat;
+  background-image: linear-gradient(#9e5547 0 0), linear-gradient(#d0a362 0 0), linear-gradient(#557b72 0 0),
+    linear-gradient(#405b84 0 0), linear-gradient(#8f6a91 0 0), linear-gradient(#c2b08a 0 0);
+  background-position: 0 100%, 12px 100%, 24px 100%, 36px 100%, 48px 100%, 60px 100%;
+  background-size: 8px 78%, 8px 64%, 8px 86%, 8px 70%, 8px 82%, 8px 60%;
+}
+.rack i:nth-child(even)::before { background-size: 8px 62%, 8px 82%, 8px 70%, 8px 88%, 8px 60%, 8px 76%; }
+
+.door { display: none; position: absolute; top: 0; bottom: 0; width: 50%;
+  border: 1px solid rgba(212, 185, 153, .7); box-shadow: inset 0 0 22px rgba(255, 225, 191, .12);
+  background: linear-gradient(105deg, rgba(255, 255, 255, .25), transparent 26%), rgba(45, 34, 30, .22); }
+.door::after { content: ""; position: absolute; top: 47%; width: 8px; height: 42px; border-radius: 8px; background: #111; }
+.left { left: 0; } .right { right: 0; } .sliding { width: 55%; }
+.lift { width: 100%; transform: rotateX(0deg); transform-origin: 50% 0; transition: transform .8s cubic-bezier(.2,.75,.18,1); }
+.left::after { right: 10px; } .right::after { left: 10px; }
+.lift::after { top: auto; bottom: 12px; left: calc(50% - 21px); width: 42px; height: 8px; }
+main:has(#door option:nth-child(1):checked) .hinged,
+main:has(#door option:nth-child(2):checked) .sliding,
+main:has(#door option:nth-child(3):checked) .lift { display: block; }
+main:has(#door option:nth-child(3):checked) .doors:hover .lift { transform: rotateX(-58deg); }
+
+.caption { margin: 28px 0 0; color: #b8afa3; font-size: .92rem; text-align: center; }
+strong { font-weight: 400; counter-set: r var(--racks) s var(--shelves); }
+strong::before { content: "Racks " counter(r) " · Shelves " counter(s) " · "; }
+main:has(#door option:nth-child(1):checked) strong::after { content: "Double hinged door"; }
+main:has(#door option:nth-child(2):checked) strong::after { content: "Sliding door"; }
+main:has(#door option:nth-child(3):checked) strong::after { content: "Lift-up door"; }
+main:has(#door option:nth-child(4):checked) strong::after { content: "Open shelving"; }
+@media (max-width: 720px) {
+  main { grid-template-columns: 1fr; } .tagline { display: none; } .visual { grid-row: 1; }
+}

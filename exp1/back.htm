@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Cupboard Designer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">The <span>Library</span> Atelier</div>
+    <div class="tagline">Cupboard planning studio</div>
+  </header>
+
+  <main>
+    <section>
+      <p class="eyebrow">Cabinet configurator</p>
+      <h1>Design a home for every book.</h1>
+      <p class="intro">Choose the essential details for your library cupboard and use the preview as your design inspiration.</p>
+      <form>
+        <div class="field">
+          <label for="racks">Number of racks</label>
+          <select id="racks">
+            <option>1 rack</option>
+            <option selected>2 racks</option>
+            <option>3 racks</option>
+            <option>4 racks</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="shelves">Shelves per rack</label>
+          <select id="shelves">
+            <option>1 shelf</option>
+            <option>2 shelves</option>
+            <option>3 shelves</option>
+            <option selected>4 shelves</option>
+            <option>5 shelves</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="door">Cupboard door</label>
+          <select id="door">
+            <option>Double hinged door</option>
+            <option>Sliding door</option>
+            <option>Lift-up door</option>
+            <option>Open shelving</option>
+          </select>
+        </div>
+        <p class="note">Preview updates as you change your selections.</p>
+      </form>
+    </section>
+
+    <section class="visual" aria-label="Cupboard design preview">
+      <p class="preview-heading">Your cupboard preview</p>
+      <div class="cupboard">
+        <div class="trim"></div>
+        <div class="doors">
+          <div class="racks">
+            <div class="rack">
+              <i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="rack">
+              <i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="rack">
+              <i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="rack">
+              <i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+          <div class="door hinged left"></div>
+          <div class="door hinged right"></div>
+          <div class="door sliding left"></div>
+          <div class="door sliding right"></div>
+          <div class="door lift"></div>
+        </div>
+        <div class="trim bottom"></div>
+      </div>
+      <p class="caption"><strong></strong></p>
+    </section>
+  </main>
+</body>
+</html>

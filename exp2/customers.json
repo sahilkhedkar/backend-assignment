@@ -1,0 +1,61 @@
+[
+  {
+    "customerId": "LIB-MTS4XDT3-EGV3",
+    "userName": "Gokul",
+    "phoneNumber": "9992267891",
+    "cupboardPreference": {
+      "racks": "3",
+      "shelvesPerRack": "5",
+      "doorType": "lifting"
+    },
+    "storedAt": "2026-09-08T03:53:46.791Z"
+  },
+  {
+    "customerId": "LIB-HLHU-PTVA",
+    "userName": "Suhas Iyer",
+    "phoneNumber": "0987654321",
+    "cupboardPreference": {
+      "racks": "3",
+      "shelvesPerRack": "3",
+      "doorType": "sliding"
+    },
+    "storedAt": "2026-09-08T09:45:24.828Z",
+    "updatedAt": "2026-11-25T08:16:57.671Z"
+  },
+  {
+    "customerId": "LIB-36FA-W3XV",
+    "userName": "Suhas Iyer",
+    "phoneNumber": "70907864",
+    "cupboardPreference": {
+      "racks": "4",
+      "shelvesPerRack": "4",
+      "doorType": "sliding"
+    },
+    "storedAt": "2026-09-09T03:45:57.573Z",
+    "updatedAt": "2026-11-25T08:18:54.776Z"
+  },
+  {
+    "customerId": "LIB-AX2S-ER3E",
+    "userName": "shravan",
+    "phoneNumber": "9606220000",
+    "cupboardPreference": {
+      "racks": "2",
+      "shelvesPerRack": "4",
+      "doorType": "hinged"
+    },
+    "storedAt": "2026-09-16T07:05:37.780Z",
+    "updatedAt": "2026-11-25T08:18:46.544Z"
+  },
+  {
+    "customerId": "LIB-6TSQ-7A18",
+    "userName": "Sahil",
+    "phoneNumber": "8766607231",
+    "cupboardPreference": {
+      "racks": "2",
+      "shelvesPerRack": "1",
+      "doorType": "lifting"
+    },
+    "storedAt": "2026-10-25T19:05:26.618Z",
+    "updatedAt": "2026-11-25T08:18:01.097Z"
+  }
+]
